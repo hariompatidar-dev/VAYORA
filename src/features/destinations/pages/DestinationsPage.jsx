@@ -1,6 +1,7 @@
 import { useCallback, useState } from 'react'
-import { ArrowDown, SlidersHorizontal } from 'lucide-react'
+import { SlidersHorizontal } from 'lucide-react'
 import { useLocalStorage } from '../../../hooks/useLocalStorage.js'
+import PageHeader from '../../../components/common/PageHeader.jsx'
 import DestinationFilters from '../components/DestinationFilters.jsx'
 import DestinationGrid from '../components/DestinationGrid.jsx'
 import DestinationSearch from '../components/DestinationSearch.jsx'
@@ -34,22 +35,19 @@ export default function DestinationsPage() {
 
   return (
     <main className="destinations-page">
-      <section className="destinations-hero" aria-labelledby="destinations-title">
-        <div className="destinations-hero-shade" />
-        <div className="destinations-hero-content mx-auto max-w-7xl px-6 lg:px-12">
-          <p className="destination-kicker"><span /> A WORLD OF YOUR OWN MAKING</p>
-          <h1 id="destinations-title">Find your kind<br />of <em>elsewhere.</em></h1>
-          <p className="destinations-hero-description">The places that stay with you have a way of finding you. Start somewhere that feels like yours.</p>
-          <DestinationSearch value={discovery.query} onChange={discovery.setSearch} className="destination-search--hero" />
-          <a className="destinations-scroll-cue" href="#destination-discovery">Discover places <ArrowDown size={14} /></a>
-        </div>
-        <p className="destinations-hero-caption">CURATED FOR THE WAY YOU WANT TO FEEL</p>
-      </section>
+      <PageHeader
+        breadcrumbs={[{ label: 'Destinations' }]}
+        eyebrow="A WORLD OF YOUR OWN MAKING"
+        title="Find your kind of elsewhere."
+        description="The places that stay with you have a way of finding you. Start somewhere that feels like yours."
+      >
+        <DestinationSearch value={discovery.query} onChange={discovery.setSearch} />
+      </PageHeader>
 
       <section id="destination-discovery" className="destination-discovery">
         <div className="destination-discovery-inner mx-auto max-w-7xl px-6 lg:px-12">
           <div className="destination-intro-row">
-            <div><p className="destination-kicker">A LITTLE FURTHER, A LITTLE CLOSER</p><h2>Places to begin.</h2></div>
+            <div><p className="destination-kicker">A LITTLE FURTHER, A LITTLE CLOSER</p><h2>Browse by region.</h2></div>
             <p>For the faraway feeling, the familiar rhythm, and everything you haven’t imagined yet.</p>
           </div>
 

@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { ChevronLeft, ChevronRight, X } from 'lucide-react'
 import './PhotoGallery.css'
 
-export default function PhotoGallery({ images, label = 'Photo gallery', className = '' }) {
+export default function PhotoGallery({ images, label = 'Photo gallery', className = '', variant = 'triptych' }) {
   const [activeIndex, setActiveIndex] = useState(null)
   const activeImage = activeIndex === null ? null : images[activeIndex]
 
@@ -24,8 +24,8 @@ export default function PhotoGallery({ images, label = 'Photo gallery', classNam
 
   return (
     <>
-      <div className={`photo-gallery ${className}`} aria-label={label}>
-        {images.slice(0, 3).map((image, index) => (
+      <div className={`photo-gallery ${variant === 'grid' ? 'photo-gallery--grid' : ''} ${className}`.trim()} aria-label={label}>
+        {(variant === 'grid' ? images : images.slice(0, 3)).map((image, index) => (
           <button className={`photo-gallery__item photo-gallery__item--${index + 1}`} type="button" key={`${image.src}-${index}`} onClick={() => setActiveIndex(index)} aria-label={`Open photo ${index + 1} of ${images.length}: ${image.alt}`}>
             <img src={image.src} alt={image.alt} loading="lazy" />
             {index === 2 && images.length > 3 && <span className="photo-gallery__more">+{images.length - 3} photos</span>}

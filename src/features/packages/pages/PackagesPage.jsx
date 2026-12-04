@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
-import { ArrowDown, Compass, SlidersHorizontal } from 'lucide-react'
+import { Compass, SlidersHorizontal } from 'lucide-react'
+import PageHeader from '../../../components/common/PageHeader.jsx'
 import PackageFilters from '../components/PackageFilters.jsx'
 import PackageGrid from '../components/PackageGrid.jsx'
 import PackageSearch from '../components/PackageSearch.jsx'
@@ -18,17 +19,14 @@ export default function PackagesPage() {
 
   return (
     <main className="packages-page">
-      <section className="packages-hero" aria-labelledby="packages-title">
-        <div className="packages-hero-shade" />
-        <div className="packages-hero-content mx-auto max-w-7xl px-6 lg:px-12">
-          <p className="package-kicker"><span /> JOURNEYS, THOUGHTFULLY PUT TOGETHER</p>
-          <h1 id="packages-title">A little more<br />room to <em>wander.</em></h1>
-          <p className="packages-hero-description">Small-group journeys and considered escapes, made for the way you want to see the world.</p>
-          <PackageSearch value={discovery.query} onChange={discovery.setQuery} />
-          <a className="packages-scroll" href="#journey-discovery">Find your journey <ArrowDown size={14} /></a>
-        </div>
-        <p className="packages-hero-caption">LOCAL KNOWLEDGE. ROOM FOR THE UNEXPECTED.</p>
-      </section>
+      <PageHeader
+        breadcrumbs={[{ label: 'Tour Packages' }]}
+        eyebrow="JOURNEYS, THOUGHTFULLY PUT TOGETHER"
+        title="A little more room to wander."
+        description="Small-group journeys and considered escapes, made for the way you want to see the world."
+      >
+        <PackageSearch value={discovery.query} onChange={discovery.setQuery} />
+      </PageHeader>
 
       <section className="package-discovery" id="journey-discovery">
         <div className="mx-auto max-w-7xl px-6 lg:px-12">

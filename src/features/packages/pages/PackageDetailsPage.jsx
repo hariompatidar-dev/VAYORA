@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { ArrowRight, ArrowUpRight, CalendarDays, Check, ChevronDown, Clock3, MapPin, Minus, Star, Users } from 'lucide-react'
+import PageHeader from '../../../components/common/PageHeader.jsx'
 import PhotoGallery from '../../../components/common/PhotoGallery.jsx'
 import { destinations } from '../../destinations/data/destinations.js'
 import { packages } from '../data/packages.js'
@@ -33,17 +34,16 @@ export default function PackageDetailsPage() {
 
   return (
     <main className="package-detail-page">
-      <section className="package-detail-hero" style={{ '--package-detail-image': `url("${item.image}")` }} aria-labelledby="package-detail-title">
-        <div className="package-detail-hero-shade" />
-        <div className="package-detail-hero-content mx-auto max-w-7xl px-6 lg:px-12">
-          <nav className="detail-breadcrumbs" aria-label="Breadcrumb"><Link to="/">Home</Link><span>/</span><Link to="/packages">Journeys</Link><span>/</span><span aria-current="page">{item.title}</span></nav>
-          <p className="package-kicker"><span /> {item.category.toUpperCase()} · {item.durationDays} DAYS</p>
-          <h1 id="package-detail-title">{item.title}</h1>
-          <p>{item.tagline}</p>
-          <div className="package-detail-hero-meta"><span><MapPin size={14} /> {destination?.name}, {destination?.country}</span><span><Star size={14} fill="currentColor" /> {item.rating.toFixed(1)} <small>({item.reviewCount} reviews)</small></span></div>
-        </div>
-        <span className="package-detail-hero-caption">A JOURNEY, MADE PERSONAL</span>
-      </section>
+      <PageHeader
+        breadcrumbs={[{ label: 'Tour Packages', href: '/packages' }, { label: item.title }]}
+        eyebrow={`${item.category.toUpperCase()} · ${item.durationDays} DAYS`}
+        title={item.title}
+        description={item.tagline}
+        accentImage={item.image}
+        accentAlt={item.gallery[0].alt}
+      >
+        <div className="package-detail-header-meta"><span><MapPin size={14} /> {destination?.name}, {destination?.country}</span><span><Star size={14} fill="currentColor" /> {item.rating.toFixed(1)} <small>({item.reviewCount} reviews)</small></span></div>
+      </PageHeader>
 
       <section className="package-detail-main mx-auto max-w-7xl px-6 lg:px-12">
         <div className="package-detail-columns">

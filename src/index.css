@@ -220,3 +220,56 @@ button, a { -webkit-tap-highlight-color: transparent; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* Interior navigation keeps the home page's transparent overlay treatment exclusive to its own hero. */
+.site-header--home { position: absolute; }
+.site-header--interior { position: relative; color: var(--forest); border-bottom: 1px solid #e7e0d5; background: var(--ivory); }
+.site-header--interior .brand { color: var(--forest); }
+.site-header__inner { height: 88px; }
+.desktop-nav { gap: clamp(12px, 1.45vw, 21px); margin-right: 24px; }
+.desktop-nav > a, .desktop-nav .site-nav-link, .account-link { position: relative; display: inline-flex; align-items: center; gap: 5px; min-height: 38px; border: 0; padding: 0; color: rgba(247,243,234,.79); background: transparent; font-size: 10px; font-weight: 600; white-space: nowrap; cursor: pointer; }
+.site-header--interior .desktop-nav > a, .site-header--interior .desktop-nav .site-nav-link, .site-header--interior .account-link { color: #59675d; }
+.desktop-nav .site-nav-link::after, .account-link::after { position: absolute; right: 0; bottom: 1px; left: 0; height: 1px; background: var(--gold); content: ''; transform: scaleX(0); transform-origin: left; transition: transform .2s ease; }
+.desktop-nav > a:hover, .desktop-nav .site-nav-link:hover, .account-link:hover, .desktop-nav .site-nav-link.is-active, .desktop-nav > a.is-active, .account-link.is-active { color: var(--ivory); }
+.site-header--interior .desktop-nav > a:hover, .site-header--interior .desktop-nav .site-nav-link:hover, .site-header--interior .account-link:hover, .site-header--interior .desktop-nav .site-nav-link.is-active, .site-header--interior .desktop-nav > a.is-active, .site-header--interior .account-link.is-active { color: var(--forest); }
+.desktop-nav .site-nav-link.is-active::after, .desktop-nav > a.is-active::after, .account-link.is-active::after, .desktop-nav .site-nav-link:hover::after, .account-link:hover::after { transform: scaleX(1); }
+.nav-dropdown { position: relative; }
+.nav-dropdown__trigger { font: inherit; }
+.nav-dropdown__trigger svg { transition: transform .18s ease; }
+.nav-dropdown.is-open .nav-dropdown__trigger svg { transform: rotate(180deg); }
+.nav-dropdown__menu { position: absolute; z-index: 30; top: calc(100% + 15px); left: -17px; display: grid; min-width: 182px; padding: 7px; border: 1px solid #e5ddd0; background: #fffdf8; box-shadow: 0 14px 32px rgba(16,47,38,.12); }
+.nav-dropdown__menu[hidden] { display: none; }
+.nav-dropdown__link { display: flex; align-items: center; justify-content: space-between; gap: 19px; min-height: 39px; padding: 0 10px; color: #58665c; font-size: 10px; transition: color .18s ease, background .18s ease; }
+.nav-dropdown__link svg { color: #a78049; }
+.nav-dropdown__link:hover, .nav-dropdown__link.is-active { color: var(--forest); background: #f1ece2; }
+.account-link { margin-right: 18px; }
+.account-link svg { color: var(--gold); }
+.site-header--interior .header-cta { color: var(--forest); border-color: rgba(16,47,38,.34); }
+.site-header--interior .header-cta:hover { background: rgba(16,47,38,.06); }
+.menu-toggle { display: none; cursor: pointer; }
+.site-header a:focus-visible, .site-header button:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+
+@media (max-width: 1100px) {
+  .site-header__inner { height: 78px; }
+  .site-header .desktop-nav, .site-header .account-link, .site-header__inner > .header-cta { display: none; }
+  .site-header .menu-toggle { display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid rgba(247,243,234,.45); color: var(--ivory); background: rgba(16,47,38,.12); }
+  .site-header--interior .menu-toggle { border-color: rgba(16,47,38,.25); color: var(--forest); background: transparent; }
+  .site-header .mobile-nav { position: absolute; z-index: 40; top: 100%; left: 0; right: 0; display: flex; flex-direction: column; max-height: calc(100vh - 78px); overflow-y: auto; padding: 8px 24px 20px; color: var(--ivory); background: rgba(13,36,29,.98); box-shadow: 0 18px 30px rgba(10,24,18,.15); }
+  .site-header--interior .mobile-nav { color: var(--forest); background: #fffdf8; }
+  .site-header .mobile-nav > a, .site-header .mobile-nav .nav-dropdown__trigger, .mobile-nav__account, .mobile-nav__cta { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; width: 100%; border: 0; border-bottom: 1px solid rgba(247,243,234,.16); padding: 0 2px; color: inherit; background: transparent; font-size: 12px; text-align: left; }
+  .site-header--interior .mobile-nav > a, .site-header--interior .mobile-nav .nav-dropdown__trigger, .site-header--interior .mobile-nav__account, .site-header--interior .mobile-nav__cta { border-bottom-color: rgba(16,47,38,.12); }
+  .site-header .mobile-nav .nav-dropdown { width: 100%; }
+  .site-header .mobile-nav .nav-dropdown__trigger { cursor: pointer; font: inherit; }
+  .site-header .mobile-nav .nav-dropdown__menu { position: static; min-width: 0; padding: 0 0 6px 13px; border: 0; background: transparent; box-shadow: none; }
+  .site-header .mobile-nav .nav-dropdown__menu[hidden] { display: none; }
+  .site-header .mobile-nav .nav-dropdown__link { min-height: 40px; padding: 0 8px; color: rgba(247,243,234,.74); }
+  .site-header--interior .mobile-nav .nav-dropdown__link { color: #667269; }
+  .site-header .mobile-nav .nav-dropdown__link.is-active { color: var(--gold); background: transparent; }
+  .site-header--interior .mobile-nav .nav-dropdown__link.is-active { color: #8a693e; }
+  .mobile-nav__account { justify-content: flex-start; color: inherit; }
+  .mobile-nav__account svg { color: var(--gold); }
+  .site-header .mobile-nav .mobile-nav__cta { justify-content: center; min-height: 46px; margin-top: 13px; border: 1px solid rgba(214,163,84,.72); color: var(--ivory); }
+  .site-header--interior .mobile-nav .mobile-nav__cta { color: var(--forest); }
+  .mobile-nav .is-active.site-nav-link, .mobile-nav > a.is-active { color: var(--gold); }
+  .site-header--interior .mobile-nav .is-active.site-nav-link, .site-header--interior .mobile-nav > a.is-active { color: #8a693e; }
+}

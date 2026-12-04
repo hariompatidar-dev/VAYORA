@@ -1,5 +1,6 @@
 import { Link, useParams } from 'react-router-dom'
 import { ArrowRight, ArrowUpRight, CalendarDays, Clock3, MapPin, Star } from 'lucide-react'
+import PageHeader from '../../../components/common/PageHeader.jsx'
 import PhotoGallery from '../../../components/common/PhotoGallery.jsx'
 import PackageCard from '../../packages/components/PackageCard.jsx'
 import { packages } from '../../packages/data/packages.js'
@@ -48,19 +49,16 @@ export default function DestinationDetailsPage() {
 
   return (
     <main className="destination-detail-page">
-      <section className="destination-detail-hero" style={{ '--destination-detail-image': `url("${destination.image}")` }} aria-labelledby="destination-detail-title">
-        <div className="destination-detail-hero-shade" />
-        <div className="destination-detail-hero-content mx-auto max-w-7xl px-6 lg:px-12">
-          <nav className="detail-breadcrumbs" aria-label="Breadcrumb">
-            <Link to="/">Home</Link><span>/</span><Link to="/destinations">Destinations</Link><span>/</span><span aria-current="page">{destination.name}</span>
-          </nav>
-          <p className="destination-kicker"><span /> {destination.region.toUpperCase()} · {destination.category.toUpperCase()}</p>
-          <h1 id="destination-detail-title">{destination.name}<em>{destination.country}</em></h1>
-          <p>{destination.note}.</p>
-          <a className="destination-hero-jump" href="#destination-story">Read the field notes <ArrowRight size={15} /></a>
-        </div>
-        <span className="destination-detail-caption">A PLACE TO FEEL, NOT JUST SEE</span>
-      </section>
+      <PageHeader
+        breadcrumbs={[{ label: 'Destinations', href: '/destinations' }, { label: destination.name }]}
+        eyebrow={`${destination.region.toUpperCase()} · ${destination.category.toUpperCase()}`}
+        title={`${destination.name}, ${destination.country}`}
+        description={`${destination.note}.`}
+        accentImage={destination.image}
+        accentAlt={destination.alt}
+      >
+        <a className="destination-hero-jump" href="#destination-story">Read the field notes <ArrowRight size={15} /></a>
+      </PageHeader>
 
       <section className="destination-detail-story" id="destination-story">
         <div className="mx-auto max-w-7xl px-6 lg:px-12">
