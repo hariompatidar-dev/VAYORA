@@ -1,13 +1,16 @@
-import { Compass } from 'lucide-react'
+import { Compass } from "lucide-react";
+import { Link } from "react-router-dom";
 
-export default function BrandMark({ inverse = false, href = '#top' }) {
+export default function BrandMark({ inverse = false, href = "#top" }) {
   return (
-    <a className={`brand ${inverse ? 'brand--inverse' : ''}`} href={href} aria-label="Vayora home">
-      <span className="brand__icon"><Compass size={27} strokeWidth={1.5} /></span>
+    <Link
+      className={`brand ${inverse ? "brand--inverse" : ""}`}
+      to={href}
+      aria-label="Vayora home"
+    >
       <span className="brand__copy">
-        <span className="brand__name">vayora</span>
-        <span className="brand__tagline">DISCOVER THE WORLD YOUR WAY</span>
+        <span className="brand__name">VAYORA</span>
       </span>
-    </a>
-  )
+    </Link>
+  );
 }

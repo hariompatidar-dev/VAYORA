@@ -1,13 +1,25 @@
-import { ArrowUpRight, Clock3, Heart, MapPin, Star } from 'lucide-react'
-import { motion } from 'framer-motion'
-import { Link } from 'react-router-dom'
+import { ArrowUpRight, Clock3, Heart, MapPin, Star } from "lucide-react";
+import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 
-const MotionLink = motion.create(Link)
+const MotionLink = motion.create(Link);
 
-const formatPrice = (price) => new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(price)
+const formatPrice = (price) =>
+  new Intl.NumberFormat("en-IN", {
+    style: "currency",
+    currency: "INR",
+    maximumFractionDigits: 0,
+  }).format(price);
 
-export default function DestinationCard({ destination, index = 0, variant = 'editorial', isFavorite = false, onFavorite, onView }) {
-  if (variant === 'listing') {
+export default function DestinationCard({
+  destination,
+  index = 0,
+  variant = "editorial",
+  isFavorite = false,
+  onFavorite,
+  onView,
+}) {
+  if (variant === "listing") {
     return (
       <motion.article
         className="destination-listing-card"
@@ -20,34 +32,57 @@ export default function DestinationCard({ destination, index = 0, variant = 'edi
           <img src={destination.image} alt={destination.alt} loading="lazy" />
           <span className="listing-card-region">{destination.region}</span>
           <button
-            className={`listing-favorite ${isFavorite ? 'is-favorite' : ''}`}
+            className={`listing-favorite ${isFavorite ? "is-favorite" : ""}`}
             type="button"
-            aria-label={`${isFavorite ? 'Remove' : 'Add'} ${destination.name} to wishlist`}
+            aria-label={`${isFavorite ? "Remove" : "Add"} ${destination.name} to wishlist`}
             aria-pressed={isFavorite}
             onClick={() => onFavorite?.(destination.id)}
           >
-            <Heart size={18} fill={isFavorite ? 'currentColor' : 'none'} />
+            <Heart size={18} fill={isFavorite ? "currentColor" : "none"} />
           </button>
         </div>
         <div className="listing-card-content">
           <div className="listing-card-title-row">
-            <div><p className="listing-card-country"><MapPin size={12} /> {destination.country}</p><h3>{destination.name}</h3></div>
-            <span className="listing-card-rating"><Star size={14} fill="currentColor" /> {destination.rating.toFixed(1)}<small>({destination.reviewCount.toLocaleString('en-IN')})</small></span>
+            <div>
+              <p className="listing-card-country">
+                <MapPin size={12} /> {destination.country}
+              </p>
+              <h3>{destination.name}</h3>
+            </div>
+            <span className="listing-card-rating">
+              <Star size={14} fill="currentColor" />{" "}
+              {destination.rating.toFixed(1)}
+              <small>({destination.reviewCount.toLocaleString("en-IN")})</small>
+            </span>
           </div>
           <p className="listing-card-description">{destination.description}</p>
           <div className="listing-card-bottom">
-            <span className="listing-card-duration"><Clock3 size={14} /> {destination.duration} days</span>
-            <span className="listing-card-price"><small>From</small><strong>{formatPrice(destination.startingPrice)}</strong></span>
+            <span className="listing-card-duration">
+              <Clock3 size={14} /> {destination.duration} days
+            </span>
+            <span className="listing-card-price">
+              <small>From</small>
+              <strong>{formatPrice(destination.startingPrice)}</strong>
+            </span>
           </div>
           <div className="listing-card-actions">
-            <Link className="listing-card-view" to={`/destinations/${destination.id}`}>
+            <Link
+              className="listing-card-view"
+              to={`/destinations/${destination.id}`}
+            >
               View destination <ArrowUpRight size={16} />
             </Link>
-            <button className="listing-card-quick" type="button" onClick={() => onView?.(destination)}>Quick look</button>
+            <button
+              className="listing-card-quick"
+              type="button"
+              onClick={() => onView?.(destination)}
+            >
+              Quick look
+            </button>
           </div>
         </div>
       </motion.article>
-    )
+    );
   }
 
   return (
@@ -61,11 +96,14 @@ export default function DestinationCard({ destination, index = 0, variant = 'edi
     >
       <img src={destination.image} alt={destination.alt} loading="lazy" />
       <span className="destination-card__veil" />
-      <span className="destination-card__top"><span>{destination.region}</span><ArrowUpRight size={18} /></span>
+      <span className="destination-card__top">
+        <span>{destination.region}</span>
+        <ArrowUpRight size={18} />
+      </span>
       <span className="destination-card__bottom">
         <span className="destination-card__name">{destination.name}</span>
         <span className="destination-card__note">{destination.note}</span>
       </span>
     </MotionLink>
-  )
+  );
 }
