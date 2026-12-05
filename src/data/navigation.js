@@ -1,6 +1,6 @@
 export const siteNavigation = [
   { label: 'Destinations', href: '/destinations' },
-  { label: 'Tour Packages', href: '/packages' },
+  { label: 'Tour Packages', href: '/packages', activePaths: ['/booking'] },
   {
     label: 'Stay & Flights',
     href: '/hotels',
@@ -15,10 +15,9 @@ export const siteNavigation = [
     href: '/gallery',
     children: [
       { label: 'Gallery', href: '/gallery' },
-      { label: 'Traveler Reviews', href: '/reviews' },
+      { label: 'Reviews', href: '/reviews' },
     ],
   },
-  { label: 'Contact', href: '/contact' },
 ]
 
 export const adminNavigation = [

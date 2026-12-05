@@ -1,6 +1,6 @@
-import { Outlet } from 'react-router-dom'
-import SiteHeader from './SiteHeader.jsx'
-import SiteFooter from './SiteFooter.jsx'
+import { Outlet } from "react-router-dom";
+import SiteHeader from "./SiteHeader.jsx";
+import SiteFooter from "./SiteFooter.jsx";
 
 export default function MainLayout() {
   return (
@@ -9,5 +9,5 @@ export default function MainLayout() {
       <Outlet />
       <SiteFooter />
     </div>
-  )
+  );
 }
