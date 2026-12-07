@@ -1,7 +1,5 @@
 # VAYORA — Discover The World Your Way
 
-🌐 **Live Demo:** https://hariompatidar-dev.github.io/VAYORA/
-
 # Vayora — Discover the World Your Way
 
 A premium, editorial-style travel discovery and booking **frontend demo** built with React, Vite and Tailwind CSS. Vayora brings destination discovery, curated tour packages, hotel and flight search experiences, trip planning and travel inspiration together in one responsive interface.
@@ -31,6 +29,9 @@ A premium, editorial-style travel discovery and booking **frontend demo** built 
 Vayora is designed around a simple idea: travel planning should feel inspiring, clear and considered. The interface pairs cinematic destination photography with an understated visual system, editorial typography and focused page layouts.
 
 The project includes dedicated experiences for exploring destinations and journeys, comparing sample stays and flights, reviewing travel inspiration, and viewing a day-by-day itinerary. It also includes demo account screens and an administrative workspace.
+
+🌐 **Live Demo:** https://hariompatidar-dev.github.io/VAYORA/
+
 
 ## Features
 
