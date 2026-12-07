@@ -1,5 +1,3 @@
-# VAYORA — Discover The World Your Way
-
 # Vayora — Discover the World Your Way
 
 A premium, editorial-style travel discovery and booking **frontend demo** built with React, Vite and Tailwind CSS. Vayora brings destination discovery, curated tour packages, hotel and flight search experiences, trip planning and travel inspiration together in one responsive interface.
